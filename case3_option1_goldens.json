@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "units": {
+      "stress": "MPa",
+      "length": "mm",
+      "K": "MPa*sqrt(mm)"
+    },
+    "material": {
+      "E_MPa": 210000.0,
+      "sigma_y_MPa": 450.0,
+      "sigma_u_MPa": 550.0,
+      "Kmat": 120.0
+    },
+    "stress": {
+      "Pm_MPa": 120.0,
+      "Pb_MPa": 40.0,
+      "Qm_MPa": 0.0,
+      "Qb_MPa": 0.0
+    }
+  },
+  "cases": {
+    "centre_finite": {
+      "case": "centre",
+      "geom": { "a_mm": 10.0, "W_mm": 100.0, "B_mm": 20.0 },
+      "expected": {
+        "Kr": 7.615735036422564,
+        "Lr": 0.3724216717828673,
+        "acceptable": false,
+        "sigma_ref_MPa": 167.58975230229026,
+        "KI_total": 913.8882043707077
+      }
+    },
+    "edge_finite": {
+      "case": "edge",
+      "geom": { "a_mm": 15.0, "W_mm": 200.0, "B_mm": 20.0 },
+      "expected": {
+        "Kr": 10.564128373462768,
+        "Lr": 0.3220944188392365,
+        "acceptable": false,
+        "sigma_ref_MPa": 144.94248847765644,
+        "KI_total": 1267.6954048155321
+      }
+    },
+    "centre_infinite": {
+      "case": "infinite_centre",
+      "geom": { "a_mm": 10.0, "W_mm": null, "B_mm": 20.0 },
+      "expected": {
+        "Kr": 7.473321621863905,
+        "Lr": 0.29793733742629386,
+        "acceptable": false,
+        "sigma_ref_MPa": 134.07180184183224,
+        "KI_total": 896.7985946236686
+      }
+    }
+  }
+}
